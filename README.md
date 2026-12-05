@@ -97,6 +97,16 @@ Service support-copilot · Model gpt-5 · Score 100.0% (baseline 100.0%, Δ +0.0
 | `ai-release-report.md` | The human-readable gate result. Also written to the workflow summary. |
 | `ai-assurance-answer-pack.md` | A draft of the AI section of your security questionnaire, generated from your inventory. Includes a "Known gaps" section listing what you have not documented yet. |
 
+## Run an audit on any repository
+
+```bash
+git clone --depth 1 https://github.com/<prospect>/<repo> /tmp/prospect
+node scripts/audit.mjs --dir /tmp/prospect --name "Acme" \
+  --prepared-by "Your Name" --contact "you@example.com"
+```
+
+Writes `audits/acme-YYYY-MM-DD.md`: every pinned model ID with its retirement date and replacement, the exact file and line where each appears, a review-readiness checklist, and a suggested fix. Public source only, no access to their systems — which is what makes it safe to send cold.
+
 ## The inventory
 
 ```json

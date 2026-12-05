@@ -186,3 +186,16 @@ test('scanner finds models and reports retirement status as JSON', async () => {
   assert.equal(gpt5.severity, 'critical');
   assert.ok(gpt5.files.length > 0);
 });
+
+test('audit report names the finding, the evidence and the readiness gaps', async () => {
+  const { stdout } = await exec(
+    'node',
+    ['scripts/audit.mjs', '--dir', '.', '--exclude', 'README', '--stdout', '--name', 'acme'],
+    { cwd: root }
+  );
+  assert.match(stdout, /# AI model exposure audit — acme/);
+  assert.match(stdout, /inside their retirement window/);
+  assert.match(stdout, /## Review readiness/);
+  assert.match(stdout, /No proprietary code, data or infrastructure was accessed/);
+  assert.match(stdout, /demo\/blocked-inventory\.json/);
+});

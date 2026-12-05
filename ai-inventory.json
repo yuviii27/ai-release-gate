@@ -25,14 +25,14 @@
       "addedOn": "2026-12-05"
     },
     {
-      "id": "gpt-4.1",
+      "id": "gpt-6.1-terra",
       "provider": "openai",
       "alias": "legacy-answers",
       "usedIn": [
         "demo/prompts/answer.md"
       ],
       "owner": "platform-team",
-      "addedOn": "2025-11-14"
+      "addedOn": "2026-12-05"
     }
   ],
   "prompts": [

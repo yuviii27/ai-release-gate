@@ -136,7 +136,7 @@ async function main() {
   const markdown = renderMarkdown({
     ...record,
     eol,
-    model: evalResult?.model ?? null,
+    model: evalResult?.model ?? inventory.primaryModel ?? null,
     score: evalResult?.score ?? 0,
     evalResult,
     baseline: baselineComparison,

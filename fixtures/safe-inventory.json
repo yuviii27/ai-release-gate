@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "service": "fixture-safe",
+  "owner": "qa",
+  "primaryModel": "gpt-6.1-terra",
+  "models": [
+    { "id": "gpt-6.1-terra", "provider": "openai", "alias": "primary", "usedIn": ["demo/prompts/answer.md"], "owner": "qa", "addedOn": "2026-11-01" }
+  ],
+  "prompts": [
+    { "path": "demo/prompts/answer.md", "version": "1", "owner": "qa" },
+    { "path": "demo/prompts/summarise.md", "version": "1", "owner": "qa" }
+  ],
+  "dataFlows": [{ "name": "transcripts", "classification": "confidential", "leavesRegion": false }],
+  "identityAttribution": "per-tenant",
+  "auditRecords": "ai-release-record.json",
+  "evalSuite": "evals/golden.jsonl",
+  "subprocessors": ["openai"]
+}

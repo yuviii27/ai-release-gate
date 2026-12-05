@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+ai-release-report.md
+ai-assurance-answer-pack.md
+.demo/

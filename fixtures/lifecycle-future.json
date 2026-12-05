@@ -1,0 +1,7 @@
+{
+  "verifiedOn": "2026-12-05",
+  "models": [
+    { "id": "gpt-6.1-terra", "provider": "openai", "retiresOn": "2028-06-01", "replacement": "unknown", "noticeDays": 180 },
+    { "id": "claude-sonnet-5", "provider": "anthropic", "retiresOn": "2028-09-01", "replacement": "unknown", "noticeDays": 60 }
+  ]
+}

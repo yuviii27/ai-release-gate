@@ -1,0 +1,20 @@
+{
+  "name": "ai-release-gate",
+  "version": "0.1.0",
+  "description": "Block AI releases when a pinned model is retiring or evaluation quality regresses. Emits the audit record enterprise buyers ask for.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "ai-release-gate": "scripts/gate.mjs",
+    "ai-release-scan": "scripts/scan.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "gate": "node scripts/gate.mjs",
+    "scan": "node scripts/scan.mjs",
+    "baseline": "GATE_WRITE_BASELINE=true node scripts/gate.mjs",
+    "demo": "AI_GATE_PROVIDER=mock GATE_OUT_DIR=.demo node scripts/gate.mjs || true"
+  },
+  "engines": { "node": ">=20" },
+  "files": ["action.yml", "scripts", "data", "README.md", "LICENSE"]
+}

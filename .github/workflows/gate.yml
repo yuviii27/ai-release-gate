@@ -1,0 +1,36 @@
+name: AI release gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ai-release-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run AI release gate
+        uses: ./
+        with:
+          api-key: ${{ secrets.OPENAI_API_KEY }}
+          skip-eval: ${{ secrets.OPENAI_API_KEY == '' }}
+      - name: Upload release record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-release-record
+          path: |
+            ai-release-record.json
+            ai-release-report.md
+            ai-assurance-answer-pack.md
+          if-no-files-found: ignore

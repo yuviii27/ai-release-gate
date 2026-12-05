@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "service": "support-copilot",
+  "owner": "platform-team",
+  "primaryModel": "gpt-5",
+  "models": [
+    {
+      "id": "gpt-5",
+      "provider": "openai",
+      "alias": "support-default",
+      "usedIn": ["demo/prompts/answer.md"],
+      "owner": "platform-team",
+      "addedOn": "2026-04-02"
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "provider": "openai",
+      "alias": "summariser",
+      "usedIn": ["demo/prompts/summarise.md"],
+      "owner": "platform-team",
+      "addedOn": "2026-04-02"
+    }
+  ],
+  "prompts": [
+    { "path": "demo/prompts/answer.md", "version": "4", "owner": "platform-team" },
+    { "path": "demo/prompts/summarise.md", "version": "2", "owner": "platform-team" }
+  ],
+  "dataFlows": [
+    { "name": "customer support transcripts", "classification": "confidential", "leavesRegion": false },
+    { "name": "account metadata", "classification": "internal", "leavesRegion": false }
+  ],
+  "identityAttribution": "per-tenant",
+  "auditRecords": "ai-release-record.json",
+  "evalSuite": "evals/golden.jsonl",
+  "subprocessors": ["openai", "pinecone"]
+}

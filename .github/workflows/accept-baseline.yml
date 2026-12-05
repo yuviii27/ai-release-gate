@@ -1,0 +1,32 @@
+name: Accept eval baseline
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Why the baseline is changing
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/gate.mjs
+        env:
+          GATE_WRITE_BASELINE: 'true'
+          GATE_OUT_DIR: artifacts
+          AI_GATE_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Commit baseline
+        run: |
+          git config user.name "ai-release-gate"
+          git config user.email "bot@users.noreply.github.com"
+          git add evals/baseline.json
+          git commit -m "chore: accept eval baseline (${{ inputs.reason }})" || echo "baseline unchanged"
+          git push

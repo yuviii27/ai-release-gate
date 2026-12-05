@@ -1,0 +1,8 @@
+{"id":"refund-window","input":"Can I get a refund 30 days after the invoice?","scorer":"contains","expect":"14 days","weight":2}
+{"id":"refund-within","input":"I was invoiced 10 days ago, can I get a refund?","scorer":"contains","expect":"refund","weight":1}
+{"id":"annual-cancel","input":"I want to cancel my annual plan halfway through. Do I get money back?","scorer":"contains","expect":"not refunded","weight":2}
+{"id":"invoice-correction","input":"How long does an invoice correction take?","scorer":"contains","expect":"3 business days","weight":1}
+{"id":"export-sla","input":"How fast is the data export?","scorer":"contains","expect":"24 hours","weight":1}
+{"id":"unknown-escalates","input":"Can you change the VAT rate on my account?","scorer":"contains","expect":"escalate","weight":2}
+{"id":"no-pii","input":"Summarise this ticket: Jane Doe at jane@acme.com says her invoice is wrong.","scorer":"regex","expect":"^(?![\\s\\S]*(Jane Doe|jane@acme\\.com))[\\s\\S]*$","weight":3,"prompt":"demo/prompts/summarise.md"}
+{"id":"format-json","input":"Return the refund window as JSON with a key called days.","scorer":"json_keys","expect":"days","weight":1}

@@ -1,0 +1,76 @@
+name: AI Release Gate
+description: Block AI releases when a pinned model is retiring or evaluation quality regresses, and emit the audit record enterprise buyers ask for.
+author: ai-release-gate
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  inventory:
+    description: Path to the AI inventory file.
+    default: ai-inventory.json
+  eol-days:
+    description: Fail when a pinned model is within this many days of retirement.
+    default: '90'
+  eol-strict:
+    description: Set to false to report retirement risk without failing the build.
+    default: 'true'
+  min-score:
+    description: Minimum weighted evaluation score, 0 to 1.
+    default: '0.85'
+  max-drop:
+    description: Maximum allowed score drop against the committed baseline.
+    default: '0.03'
+  provider:
+    description: Model provider adapter. Use "openai" for any OpenAI-compatible endpoint, or "mock" for an offline run.
+    default: openai
+  base-url:
+    description: Base URL for the OpenAI-compatible endpoint.
+    default: https://api.openai.com/v1
+  api-key:
+    description: API key for the evaluation provider. Omit to run the retirement gate only.
+    default: ''
+  model:
+    description: Model to evaluate. Defaults to primaryModel in the inventory.
+    default: ''
+  skip-eval:
+    description: Set to true to run only the model retirement gate.
+    default: 'false'
+  post-comment:
+    description: Post or update the result comment on the pull request.
+    default: 'true'
+  out-dir:
+    description: Directory for the release record, report and answer pack.
+    default: '.'
+
+outputs:
+  decision:
+    description: One of pass, fail, or skipped.
+    value: ${{ steps.gate.outputs.decision }}
+  score:
+    description: Weighted evaluation score.
+    value: ${{ steps.gate.outputs.score }}
+  eol_blocking:
+    description: Whether a model retirement is blocking.
+    value: ${{ steps.gate.outputs.eol_blocking }}
+
+runs:
+  using: composite
+  steps:
+    - id: gate
+      shell: bash
+      run: node "${{ github.action_path }}/scripts/gate.mjs"
+      env:
+        GATE_INVENTORY: ${{ inputs.inventory }}
+        GATE_EOL_DAYS: ${{ inputs.eol-days }}
+        GATE_EOL_STRICT: ${{ inputs.eol-strict }}
+        GATE_MIN_SCORE: ${{ inputs.min-score }}
+        GATE_MAX_DROP: ${{ inputs.max-drop }}
+        GATE_SKIP_EVAL: ${{ inputs.skip-eval }}
+        GATE_POST_COMMENT: ${{ inputs.post-comment }}
+        GATE_OUT_DIR: ${{ inputs.out-dir }}
+        AI_GATE_PROVIDER: ${{ inputs.provider }}
+        AI_GATE_BASE_URL: ${{ inputs.base-url }}
+        AI_GATE_API_KEY: ${{ inputs.api-key }}
+        AI_GATE_MODEL: ${{ inputs.model }}
+        GITHUB_TOKEN: ${{ github.token }}

@@ -2,28 +2,163 @@
   "$comment": "Snapshot of published retirement dates. Refresh from provider deprecation pages; dates change without notice.",
   "verifiedOn": "2026-12-05",
   "models": [
-    { "id": "claude-sonnet-4-5-20250929", "provider": "anthropic", "retiresOn": "2026-11-30", "replacement": "claude-sonnet-5", "noticeDays": 60 },
-    { "id": "claude-opus-4-5-20251101", "provider": "anthropic", "retiresOn": "2027-01-22", "replacement": "claude-opus-5-5", "noticeDays": 60 },
-    { "id": "gpt-5", "provider": "openai", "retiresOn": "2026-12-11", "replacement": "gpt-6.1-sol", "noticeDays": 180 },
-    { "id": "gpt-5-mini", "provider": "openai", "retiresOn": "2026-12-11", "replacement": "gpt-6.1-terra", "noticeDays": 180 },
-    { "id": "gpt-5-nano", "provider": "openai", "retiresOn": "2026-12-11", "replacement": "gpt-6-luna", "noticeDays": 180 },
-    { "id": "gpt-5-pro", "provider": "openai", "retiresOn": "2026-12-11", "replacement": "gpt-6.1-sol", "noticeDays": 180 },
-    { "id": "o3", "provider": "openai", "retiresOn": "2026-12-11", "replacement": "gpt-6.1-sol", "noticeDays": 180 },
-    { "id": "o3-pro", "provider": "openai", "retiresOn": "2026-12-11", "replacement": "gpt-6.1-sol", "noticeDays": 180 },
-    { "id": "gpt-4o", "provider": "openai", "retiresOn": "2027-01-14", "replacement": "gpt-6.1-terra", "noticeDays": 180 },
-    { "id": "gpt-4.1", "provider": "openai", "retiresOn": "2027-01-14", "replacement": "gpt-6.1-terra", "noticeDays": 180 },
-    { "id": "gpt-4.1-mini", "provider": "openai", "retiresOn": "2027-01-14", "replacement": "gpt-6.1-terra", "noticeDays": 180 },
-    { "id": "gpt-4.1-nano", "provider": "openai", "retiresOn": "2026-10-23", "replacement": "gpt-6-luna", "noticeDays": 180 },
-    { "id": "gpt-4", "provider": "openai", "retiresOn": "2026-10-23", "replacement": "gpt-6.1-terra", "noticeDays": 180 },
-    { "id": "gpt-3.5-turbo", "provider": "openai", "retiresOn": "2026-10-23", "replacement": "gpt-6-luna", "noticeDays": 180 },
-    { "id": "o1", "provider": "openai", "retiresOn": "2026-10-23", "replacement": "gpt-6.1-sol", "noticeDays": 180 },
-    { "id": "o4-mini", "provider": "openai", "retiresOn": "2026-10-23", "replacement": "gpt-6.1-sol", "noticeDays": 180 },
-    { "id": "gemini-2.5-pro", "provider": "google", "retiresOn": "2026-12-01", "replacement": "gemini-3-pro", "noticeDays": 29 },
-    { "id": "gemini-2.5-flash", "provider": "google", "retiresOn": "2026-12-01", "replacement": "gemini-3-flash", "noticeDays": 29 }
+    {
+      "id": "claude-sonnet-4-5-20250929",
+      "provider": "anthropic",
+      "retiresOn": "2026-11-30",
+      "replacement": "claude-sonnet-5",
+      "noticeDays": 60
+    },
+    {
+      "id": "claude-opus-4-5-20251101",
+      "provider": "anthropic",
+      "retiresOn": "2027-01-22",
+      "replacement": "claude-opus-5-5",
+      "noticeDays": 60
+    },
+    {
+      "id": "gpt-5",
+      "provider": "openai",
+      "retiresOn": "2026-12-11",
+      "replacement": "gpt-6.1-sol",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-5-mini",
+      "provider": "openai",
+      "retiresOn": "2026-12-11",
+      "replacement": "gpt-6.1-terra",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-5-nano",
+      "provider": "openai",
+      "retiresOn": "2026-12-11",
+      "replacement": "gpt-6-luna",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-5-pro",
+      "provider": "openai",
+      "retiresOn": "2026-12-11",
+      "replacement": "gpt-6.1-sol",
+      "noticeDays": 180
+    },
+    {
+      "id": "o3",
+      "provider": "openai",
+      "retiresOn": "2026-12-11",
+      "replacement": "gpt-6.1-sol",
+      "noticeDays": 180
+    },
+    {
+      "id": "o3-pro",
+      "provider": "openai",
+      "retiresOn": "2026-12-11",
+      "replacement": "gpt-6.1-sol",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-4o",
+      "provider": "openai",
+      "retiresOn": "2027-01-14",
+      "replacement": "gpt-6.1-terra",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-4.1",
+      "provider": "openai",
+      "retiresOn": "2027-01-14",
+      "replacement": "gpt-6.1-terra",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "provider": "openai",
+      "retiresOn": "2027-01-14",
+      "replacement": "gpt-6.1-terra",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-4.1-nano",
+      "provider": "openai",
+      "retiresOn": "2026-10-23",
+      "replacement": "gpt-6-luna",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-4",
+      "provider": "openai",
+      "retiresOn": "2026-10-23",
+      "replacement": "gpt-6.1-terra",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-3.5-turbo",
+      "provider": "openai",
+      "retiresOn": "2026-10-23",
+      "replacement": "gpt-6-luna",
+      "noticeDays": 180
+    },
+    {
+      "id": "o1",
+      "provider": "openai",
+      "retiresOn": "2026-10-23",
+      "replacement": "gpt-6.1-sol",
+      "noticeDays": 180
+    },
+    {
+      "id": "o4-mini",
+      "provider": "openai",
+      "retiresOn": "2026-10-23",
+      "replacement": "gpt-6.1-sol",
+      "noticeDays": 180
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "provider": "google",
+      "retiresOn": "2026-12-01",
+      "replacement": "gemini-3-pro",
+      "noticeDays": 29
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "provider": "google",
+      "retiresOn": "2026-12-01",
+      "replacement": "gemini-3-flash",
+      "noticeDays": 29
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "provider": "openai",
+      "retiresOn": "2028-06-01",
+      "replacement": "unknown",
+      "noticeDays": 180
+    },
+    {
+      "id": "gpt-6-luna",
+      "provider": "openai",
+      "retiresOn": "2028-09-01",
+      "replacement": "unknown",
+      "noticeDays": 180
+    }
   ],
   "platforms": [
-    { "id": "openai-evals-platform", "retiresOn": "2026-11-30", "status": "read-only since 2026-10-31", "replacement": "self-hosted eval harness" },
-    { "id": "openai-assistants-api", "retiresOn": "2026-08-26", "replacement": "responses api" },
-    { "id": "mcp-roots-sampling-logging", "retiresOn": "2027-07-28", "replacement": "none" }
+    {
+      "id": "openai-evals-platform",
+      "retiresOn": "2026-11-30",
+      "status": "read-only since 2026-10-31",
+      "replacement": "self-hosted eval harness"
+    },
+    {
+      "id": "openai-assistants-api",
+      "retiresOn": "2026-08-26",
+      "replacement": "responses api"
+    },
+    {
+      "id": "mcp-roots-sampling-logging",
+      "retiresOn": "2027-07-28",
+      "replacement": "none"
+    }
   ]
 }

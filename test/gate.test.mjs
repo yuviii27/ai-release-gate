@@ -111,7 +111,7 @@ test('baseline comparison reports a clean run as passing', () => {
 
 test('gate fails when a pinned model is inside the retirement window', async () => {
   const out = await mkdtemp(join(tmpdir(), 'arg-'));
-  const result = await runGate({ GATE_OUT_DIR: out });
+  const result = await runGate({ GATE_INVENTORY: 'demo/blocked-inventory.json', GATE_OUT_DIR: out });
   assert.equal(result.code, 1);
   assert.match(result.stdout, /AI release gate: FAIL/);
   assert.match(result.stdout, /retires in \d+ days/);
@@ -167,6 +167,7 @@ test('gate skips evaluation when no key is present but still enforces retirement
   const result = await runGate({
     AI_GATE_PROVIDER: 'openai',
     AI_GATE_API_KEY: '',
+    GATE_INVENTORY: 'demo/blocked-inventory.json',
     GATE_OUT_DIR: out,
   });
   assert.equal(result.code, 1);

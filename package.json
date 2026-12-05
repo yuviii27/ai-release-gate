@@ -13,8 +13,16 @@
     "gate": "node scripts/gate.mjs",
     "scan": "node scripts/scan.mjs",
     "baseline": "GATE_WRITE_BASELINE=true node scripts/gate.mjs",
-    "demo": "AI_GATE_PROVIDER=mock GATE_OUT_DIR=.demo node scripts/gate.mjs || true"
+    "demo": "AI_GATE_PROVIDER=mock GATE_INVENTORY=demo/blocked-inventory.json GATE_OUT_DIR=.demo node scripts/gate.mjs || true"
   },
-  "engines": { "node": ">=20" },
-  "files": ["action.yml", "scripts", "data", "README.md", "LICENSE"]
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "action.yml",
+    "scripts",
+    "data",
+    "README.md",
+    "LICENSE"
+  ]
 }

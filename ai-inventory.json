@@ -2,23 +2,23 @@
   "version": 1,
   "service": "support-copilot",
   "owner": "platform-team",
-  "primaryModel": "gpt-5",
+  "primaryModel": "gpt-6.1-terra",
   "models": [
     {
-      "id": "gpt-5",
+      "id": "gpt-6.1-terra",
       "provider": "openai",
       "alias": "support-default",
       "usedIn": ["demo/prompts/answer.md"],
       "owner": "platform-team",
-      "addedOn": "2026-04-02"
+      "addedOn": "2026-12-05"
     },
     {
-      "id": "gpt-4.1-mini",
+      "id": "gpt-6-luna",
       "provider": "openai",
       "alias": "summariser",
       "usedIn": ["demo/prompts/summarise.md"],
       "owner": "platform-team",
-      "addedOn": "2026-04-02"
+      "addedOn": "2026-12-05"
     }
   ],
   "prompts": [

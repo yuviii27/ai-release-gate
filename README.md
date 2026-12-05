@@ -54,7 +54,7 @@ Set `OPENAI_API_KEY` as a repository secret to enable the evaluation gate. Witho
 npm run demo
 ```
 
-Runs the whole pipeline against a mock provider with no API key and no network. You get a real failure, a real record and a real answer pack:
+Runs the whole pipeline against a mock provider with no API key and no network, using `demo/blocked-inventory.json` — an example service that is still pinned to models inside their retirement window. You get a real failure, a real record and a real answer pack:
 
 ```
 AI release gate: FAIL
@@ -104,10 +104,10 @@ Service support-copilot · Model gpt-5 · Score 100.0% (baseline 100.0%, Δ +0.0
   "version": 1,
   "service": "support-copilot",
   "owner": "platform-team",
-  "primaryModel": "gpt-5",
+  "primaryModel": "gpt-6.1-terra",
   "models": [
-    { "id": "gpt-5", "provider": "openai", "alias": "support-default",
-      "usedIn": ["src/prompts/answer.md"], "owner": "platform-team", "addedOn": "2026-04-02" }
+    { "id": "gpt-6.1-terra", "provider": "openai", "alias": "support-default",
+      "usedIn": ["src/prompts/answer.md"], "owner": "platform-team", "addedOn": "2026-12-05" }
   ],
   "prompts": [
     { "path": "src/prompts/answer.md", "version": "4", "owner": "platform-team" }
@@ -163,7 +163,7 @@ It does not host anything, store your prompts, or see your traffic. It does not 
 
 ## Status
 
-`v0.1`. The engine, the action, the four workflows and the test suite are working. Provider adapters beyond OpenAI-compatible endpoints and an optional LLM-judge scorer are the next additions.
+`v0.1`. The engine, the action, the four workflows and the test suite are working. This repository's own gate is green; the deliberately blocked example lives in `demo/blocked-inventory.json` so `npm run demo` keeps reproducing the failure above. Provider adapters beyond OpenAI-compatible endpoints and an optional LLM-judge scorer are the next additions.
 
 ## Using it, and getting help
 

@@ -49,12 +49,12 @@ async function walk(dir, found, excluded) {
     return;
   }
   for (const entry of entries) {
-    if (entry.name.startsWith('.') && entry.name !== '.env') continue;
+    if (entry.name.startsWith('.') && !entry.name.startsWith('.env')) continue;
     const path = join(dir, entry.name);
     if (excluded(path)) continue;
     if (entry.isDirectory()) {
       if (!SKIP_DIRS.has(entry.name)) await walk(path, found, excluded);
-    } else if (TEXT_EXT.has(extname(entry.name).toLowerCase())) {
+    } else if (TEXT_EXT.has(extname(entry.name).toLowerCase()) || entry.name.startsWith('.env')) {
       found.push(path);
     }
   }

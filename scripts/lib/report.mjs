@@ -69,11 +69,11 @@ export function renderMarkdown(r) {
   return lines.join('\n');
 }
 
-export function renderAnswerPack(inventory, record) {
+export function renderAnswerPack(inventory, record, inventoryPath = 'ai-inventory.json') {
   const l = [];
   l.push(`# AI assurance answer pack — ${inventory.service ?? 'service'}`);
   l.push('');
-  l.push(`Generated from \`ai-inventory.json\` on ${record.generatedAt}. Attach to vendor security reviews.`);
+  l.push(`Generated from \`${inventoryPath}\` on ${record.generatedAt}. Attach to vendor security reviews.`);
   l.push('');
   l.push('## 1. Which AI models does the product use?');
   l.push('');

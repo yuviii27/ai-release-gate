@@ -95,8 +95,11 @@ function finding() {
   if (!blocking.length) {
     return `None of the ${models.length} pinned models found is inside its retirement window. The exposure here is documentation, not dates.`;
   }
-  const first = `\`${earliest.id}\` retires on ${earliest.retiresOn} — ${earliest.daysLeft} days from today`;
-  return `**${blocking.length} of ${models.length} pinned models are inside their retirement window.** The earliest, ${first}. Retired model IDs are not redirected: requests to them fail.`;
+  const when =
+    earliest.daysLeft < 0
+      ? `\`${earliest.id}\` was retired on ${earliest.retiresOn}, ${Math.abs(earliest.daysLeft)} days ago`
+      : `\`${earliest.id}\` retires on ${earliest.retiresOn}, ${earliest.daysLeft} days from today`;
+  return `**${blocking.length} of ${models.length} pinned models are inside their retirement window.** The earliest, ${when}. Retired model IDs are not redirected: requests to them fail.`;
 }
 
 const lines = [];

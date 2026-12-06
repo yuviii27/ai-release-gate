@@ -144,7 +144,7 @@ async function main() {
     runUrl: record.source.runUrl,
   });
   await writeText(reportPath, markdown + '\n');
-  await writeText(packPath, renderAnswerPack(inventory, record) + '\n');
+  await writeText(packPath, renderAnswerPack(inventory, record, config.inventory) + '\n');
 
   if (config.writeBaseline && evalResult) {
     await writeJson(config.baselinePath, toBaseline(evalResult));

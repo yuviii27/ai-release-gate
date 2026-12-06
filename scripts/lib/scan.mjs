@@ -43,6 +43,11 @@ function lookupLifecycle(id, models) {
 
 export async function scanRepo({ root = '.', exclude = [], lifecycle = { models: [] }, now = new Date() } = {}) {
   const excluded = (path) => path.endsWith('model-lifecycle.json') || exclude.some((e) => path.includes(e));
+  const rootPrefix = root.replace(/\/+$/, '');
+  const relative = (path) => {
+    const clean = path.replace(/^\.\//, '');
+    return rootPrefix && clean.startsWith(`${rootPrefix}/`) ? clean.slice(rootPrefix.length + 1) : clean;
+  };
   const files = [];
   await walk(root, files, excluded);
 
@@ -61,7 +66,7 @@ export async function scanRepo({ root = '.', exclude = [], lifecycle = { models:
         const id = match[0].toLowerCase();
         const entry = hits.get(id) ?? { id, count: 0, files: new Map() };
         entry.count += 1;
-        const rel = file.replace(/^\.\//, '');
+        const rel = relative(file);
         const fileEntry = entry.files.get(rel) ?? { count: 0, samples: [] };
         fileEntry.count += 1;
         if (fileEntry.samples.length < 2) {

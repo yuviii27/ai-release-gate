@@ -120,7 +120,7 @@ It is a local tool: no accounts, no database, nothing stored. The clone is delet
 ```bash
 git clone --depth 1 https://github.com/<prospect>/<repo> /tmp/prospect
 node scripts/audit.mjs --dir /tmp/prospect --name "Acme" \
-  --prepared-by "<your name>" --contact "<you@yourdomain>"
+  --prepared-by "Yuvii" --contact "yuvii@yuvii.dev"
 ```
 
 Writes `audits/acme-YYYY-MM-DD.md`: every pinned model ID with its retirement date and replacement, the exact file and line where each appears, a review-readiness checklist, and a suggested fix. Public source only, no access to their systems — which is what makes it safe to send cold.
@@ -197,7 +197,9 @@ It does not host anything, store your prompts, or see your traffic. It does not 
 
 MIT licensed. Take it, fork it, run it.
 
-If you would rather not build the inventory and golden set yourself: I set this up inside your repository, write the first twenty eval cases from your real support or product data, and turn the output into the answer pack your enterprise prospect is waiting on. That is a fixed-scope engagement, not a subscription. Open an issue titled **"set this up for us"** and I will reply with scope and price.
+If you would rather not build the inventory and golden set yourself: I set this up inside your repository, write the first twenty eval cases from your real support or product data, and turn the output into the answer pack your enterprise prospect is waiting on. That is a fixed-scope engagement, not a subscription.
+
+**yuvii@yuvii.dev** · [yuvii.dev](https://yuvii.dev) · or open an issue titled **"set this up for us"**.
 
 ## License
 

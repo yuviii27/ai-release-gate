@@ -2,13 +2,14 @@
   "name": "ai-release-gate",
   "version": "0.1.0",
   "description": "Block AI releases when a pinned model is retiring or evaluation quality regresses. Emits the audit record enterprise buyers ask for.",
+  "author": "Yuvii (https://yuvii.dev)",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yuviii27/ai-release-gate.git"
   },
-  "homepage": "https://github.com/yuviii27/ai-release-gate#readme",
+  "homepage": "https://yuvii.dev",
   "bugs": {
     "url": "https://github.com/yuviii27/ai-release-gate/issues"
   },

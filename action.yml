@@ -1,6 +1,6 @@
 name: AI Release Gate
 description: Block AI releases when a pinned model is retiring or evaluation quality regresses, and emit the audit record enterprise buyers ask for.
-author: ai-release-gate
+author: Yuvii (yuvii.dev)
 branding:
   icon: shield
   color: orange

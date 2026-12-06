@@ -1,0 +1,44 @@
+# Copy this file into a client repository as .github/workflows/ai-gate.yml
+#
+# The client needs three files in total:
+#   1. .github/workflows/ai-gate.yml   (this file)
+#   2. ai-inventory.json               (the list of pinned models)
+#   3. evals/golden.jsonl              (the test questions)
+#
+# Nothing is installed on their machines. GitHub runs it on every pull request.
+
+name: AI release gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ai-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run AI release gate
+        uses: yuviii27/ai-release-gate@v1
+        with:
+          # Remove skip-eval and set OPENAI_API_KEY to enable the quality gate.
+          api-key: ${{ secrets.OPENAI_API_KEY }}
+          skip-eval: ${{ secrets.OPENAI_API_KEY == '' }}
+
+      - name: Upload the release record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-release-record
+          path: |
+            ai-release-record.json
+            ai-release-report.md
+            ai-assurance-answer-pack.md

@@ -30,7 +30,7 @@ Three things became true at once, and most 10–75 person SaaS companies have no
 
 ```bash
 # 1. scan your repository for pinned model IDs and write an inventory skeleton
-git clone https://github.com/<you>/ai-release-gate /tmp/arg
+git clone https://github.com/yuviii27/ai-release-gate /tmp/arg
 node /tmp/arg/scripts/scan.mjs --dir . --write ai-inventory.json
 
 # 2. add a golden set (start from the example, then replace with your own cases)
@@ -120,7 +120,7 @@ It is a local tool: no accounts, no database, nothing stored. The clone is delet
 ```bash
 git clone --depth 1 https://github.com/<prospect>/<repo> /tmp/prospect
 node scripts/audit.mjs --dir /tmp/prospect --name "Acme" \
-  --prepared-by "Your Name" --contact "you@example.com"
+  --prepared-by "<your name>" --contact "<you@yourdomain>"
 ```
 
 Writes `audits/acme-YYYY-MM-DD.md`: every pinned model ID with its retirement date and replacement, the exact file and line where each appears, a review-readiness checklist, and a suggested fix. Public source only, no access to their systems — which is what makes it safe to send cold.

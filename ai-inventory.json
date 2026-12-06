@@ -8,7 +8,9 @@
       "id": "gpt-6.1-terra",
       "provider": "openai",
       "alias": "support-default",
-      "usedIn": ["demo/prompts/answer.md"],
+      "usedIn": [
+        "demo/prompts/answer.md"
+      ],
       "owner": "platform-team",
       "addedOn": "2026-12-05"
     },
@@ -16,21 +18,52 @@
       "id": "gpt-6-luna",
       "provider": "openai",
       "alias": "summariser",
-      "usedIn": ["demo/prompts/summarise.md"],
+      "usedIn": [
+        "demo/prompts/summarise.md"
+      ],
+      "owner": "platform-team",
+      "addedOn": "2026-12-05"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "provider": "openai",
+      "alias": "legacy-answers",
+      "usedIn": [
+        "demo/prompts/answer.md"
+      ],
       "owner": "platform-team",
       "addedOn": "2026-12-05"
     }
   ],
   "prompts": [
-    { "path": "demo/prompts/answer.md", "version": "4", "owner": "platform-team" },
-    { "path": "demo/prompts/summarise.md", "version": "2", "owner": "platform-team" }
+    {
+      "path": "demo/prompts/answer.md",
+      "version": "4",
+      "owner": "platform-team"
+    },
+    {
+      "path": "demo/prompts/summarise.md",
+      "version": "2",
+      "owner": "platform-team"
+    }
   ],
   "dataFlows": [
-    { "name": "customer support transcripts", "classification": "confidential", "leavesRegion": false },
-    { "name": "account metadata", "classification": "internal", "leavesRegion": false }
+    {
+      "name": "customer support transcripts",
+      "classification": "confidential",
+      "leavesRegion": false
+    },
+    {
+      "name": "account metadata",
+      "classification": "internal",
+      "leavesRegion": false
+    }
   ],
   "identityAttribution": "per-tenant",
   "auditRecords": "ai-release-record.json",
   "evalSuite": "evals/golden.jsonl",
-  "subprocessors": ["openai", "pinecone"]
+  "subprocessors": [
+    "openai",
+    "pinecone"
+  ]
 }

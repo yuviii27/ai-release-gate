@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Release Gate</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #121a2e;
+    --panel-2: #172138;
+    --line: #23304d;
+    --text: #e8eefc;
+    --muted: #8fa0c0;
+    --gold: #f5b544;
+    --red: #f2555a;
+    --green: #3ddc84;
+    --amber: #f0a13a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+  h1 { font-size: 20px; letter-spacing: .16em; text-transform: uppercase; margin: 0; font-weight: 700; }
+  h1 span { color: var(--gold); }
+  .sub { color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; gap: 6px; margin: 22px 0 18px; border-bottom: 1px solid var(--line); }
+  .tab {
+    background: none; border: 0; color: var(--muted); padding: 10px 14px; cursor: pointer;
+    font: inherit; border-bottom: 2px solid transparent;
+  }
+  .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
+  input {
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    padding: 11px 13px; border-radius: 8px; font: inherit; min-width: 0;
+  }
+  input#repo { flex: 1 1 420px; }
+  input#name { flex: 0 1 220px; }
+  button.primary {
+    background: var(--gold); color: #1a1200; border: 0; border-radius: 8px;
+    padding: 11px 18px; font: inherit; font-weight: 650; cursor: pointer;
+  }
+  button.primary:disabled { opacity: .55; cursor: progress; }
+  button.ghost {
+    background: none; border: 1px solid var(--line); color: var(--text);
+    border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer;
+  }
+  .hint { color: var(--muted); font-size: 12.5px; margin-top: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 22px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 26px; line-height: 1.15; }
+  .stat small { color: var(--muted); }
+  .stat.bad b { color: var(--red); }
+  .stat.warn b { color: var(--amber); }
+  .stat.good b { color: var(--green); }
+  .finding { background: var(--panel-2); border-left: 3px solid var(--gold); padding: 14px 16px; border-radius: 0 8px 8px 0; margin-bottom: 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .pill.retired { background: rgba(242,85,90,.16); color: #ff8b8f; }
+  .pill.critical { background: rgba(240,161,58,.16); color: #ffc06a; }
+  .pill.ok { background: rgba(61,220,132,.14); color: #7cf0ad; }
+  .pill.unknown { background: rgba(143,160,192,.16); color: #b7c5de; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 26px 0 10px; }
+  ul.evidence { list-style: none; padding: 0; margin: 0; }
+  ul.evidence li { padding: 7px 0; border-bottom: 1px dashed var(--line); color: #cdd8ee; overflow-wrap: anywhere; }
+  .checks { display: grid; gap: 8px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .check .mark { width: 18px; flex: 0 0 18px; }
+  .check small { color: var(--muted); display: block; }
+  pre.term {
+    background: #060a15; border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+    overflow: auto; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.6;
+    color: #cfdcf5; white-space: pre;
+  }
+  .err { color: #ff9b9e; background: rgba(242,85,90,.1); border: 1px solid rgba(242,85,90,.3); padding: 12px 14px; border-radius: 8px; margin-top: 16px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+  .foot { color: var(--muted); font-size: 12px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+  a { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI Release <span>Gate</span></h1>
+    <div class="sub">audit a repository · see what a release gate would block</div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-audit" aria-selected="true">Audit a repository</button>
+    <button class="tab" role="tab" id="tab-gate" aria-selected="false">Run the gate</button>
+  </div>
+
+  <section class="panel active" id="panel-audit" role="tabpanel">
+    <form id="audit-form">
+      <input id="repo" placeholder="https://github.com/owner/repo" spellcheck="false" />
+      <input id="name" placeholder="Client name (optional)" spellcheck="false" />
+      <button class="primary" id="run" type="submit">Run audit</button>
+    </form>
+    <div class="hint">Public repositories only. Nothing is stored; the clone is deleted after the scan.</div>
+    <div id="audit-out"></div>
+  </section>
+
+  <section class="panel" id="panel-gate" role="tabpanel">
+    <p class="sub">Runs the real gate against <code>demo/blocked-inventory.json</code> with an offline provider. No API key.</p>
+    <button class="primary" id="run-gate" type="button">Run the demo gate</button>
+    <div id="gate-out"></div>
+  </section>
+
+  <div class="foot">
+    Findings are derived from public source only. No proprietary code, data or infrastructure is accessed.
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function tab(which) {
+  const audit = which === 'audit';
+  $('tab-audit').setAttribute('aria-selected', String(audit));
+  $('tab-gate').setAttribute('aria-selected', String(!audit));
+  $('panel-audit').classList.toggle('active', audit);
+  $('panel-gate').classList.toggle('active', !audit);
+}
+$('tab-audit').addEventListener('click', () => tab('audit'));
+$('tab-gate').addEventListener('click', () => tab('gate'));
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function inline(text) {
+  const frag = document.createDocumentFragment();
+  const parts = String(text).split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  for (const part of parts) {
+    if (!part) continue;
+    if (part.startsWith('**') && part.endsWith('**')) {
+      const b = el('strong');
+      b.textContent = part.slice(2, -2);
+      frag.append(b);
+    } else if (part.startsWith('`') && part.endsWith('`')) {
+      const c = el('code');
+      c.textContent = part.slice(1, -1);
+      frag.append(c);
+    } else {
+      frag.append(document.createTextNode(part));
+    }
+  }
+  return frag;
+}
+
+function days(v) {
+  if (v === null || v === undefined) return 'unknown';
+  return v < 0 ? Math.abs(v) + 'd ago' : v + 'd';
+}
+
+function renderAudit(data) {
+  const out = $('audit-out');
+  out.textContent = '';
+
+  const stats = el('div', 'stats');
+  const add = (value, label, cls) => {
+    const s = el('div', 'stat ' + (cls || ''));
+    s.append(el('b', null, String(value)), el('small', null, label));
+    stats.append(s);
+  };
+  add(data.summary.modelsFound, 'models found');
+  add(data.summary.blocking, 'inside the retirement window', data.summary.blocking ? 'bad' : 'good');
+  add(data.summary.gaps + '/' + data.summary.signals, 'review-readiness gaps', data.summary.gaps ? 'warn' : 'good');
+  out.append(stats);
+
+  const finding = el('div', 'finding');
+  finding.append(inline(data.finding));
+  out.append(finding);
+
+  if (data.models.length) {
+    out.append(el('h2', null, 'Exposure'));
+    const table = el('table');
+    const thead = el('thead');
+    const head = el('tr');
+    for (const h of ['Model', 'Provider', 'Retires', 'Days left', 'Status', 'Replacement']) head.append(el('th', null, h));
+    thead.append(head);
+    table.append(thead);
+    const body = el('tbody');
+    for (const m of data.models) {
+      const tr = el('tr');
+      const c1 = el('td');
+      c1.append(el('code', null, m.id));
+      tr.append(c1);
+      tr.append(el('td', null, m.provider));
+      tr.append(el('td', null, m.retiresOn || 'unknown'));
+      tr.append(el('td', null, days(m.daysLeft)));
+      const st = el('td');
+      st.append(el('span', 'pill ' + m.severity, m.severity));
+      tr.append(st);
+      tr.append(el('td', null, m.replacement || '—'));
+      body.append(tr);
+    }
+    table.append(body);
+    out.append(table);
+  }
+
+  if (data.blocking.length) {
+    out.append(el('h2', null, 'Where they appear'));
+    for (const m of data.blocking) {
+      const p = el('p');
+      p.append(el('strong', null, m.id), document.createTextNode(' — ' + m.count + ' reference(s) in ' + m.files.length + ' file(s)'));
+      out.append(p);
+      const ul = el('ul', 'evidence');
+      for (const s of m.samples.slice(0, 4)) ul.append(el('li', 'mono', s));
+      out.append(ul);
+    }
+  }
+
+  out.append(el('h2', null, 'Review readiness'));
+  const checks = el('div', 'checks');
+  for (const r of data.readiness) {
+    const c = el('div', 'check');
+    c.append(el('div', 'mark', r.found ? '✅' : '❌'));
+    const d = el('div');
+    d.append(el('div', null, r.label), el('small', null, r.detail));
+    c.append(d);
+    checks.append(c);
+  }
+  out.append(checks);
+
+  const row = el('div', 'row');
+  const dl = el('button', 'ghost', 'Download report (.md)');
+  dl.addEventListener('click', () => {
+    const blob = new Blob([data.markdown], { type: 'text/markdown' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + data.today + '.md';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  row.append(dl);
+  out.append(row);
+}
+
+$('audit-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const repo = $('repo').value.trim();
+  const name = $('name').value.trim();
+  const out = $('audit-out');
+  if (!repo) {
+    out.textContent = '';
+    out.append(el('div', 'err', 'Enter a public GitHub repository URL, for example https://github.com/owner/repo'));
+    return;
+  }
+  const button = $('run');
+  button.disabled = true;
+  button.textContent = 'Scanning…';
+  out.textContent = '';
+  out.append(el('div', 'hint', 'Cloning and scanning. This takes a few seconds.'));
+  try {
+    const res = await fetch('/api/audit?repo=' + encodeURIComponent(repo) + '&name=' + encodeURIComponent(name));
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'audit failed');
+    renderAudit(data);
+  } catch (err) {
+    out.textContent = '';
+    out.append(el('div', 'err', err.message));
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Run audit';
+  }
+});
+
+$('run-gate').addEventListener('click', async () => {
+  const out = $('gate-out');
+  const button = $('run-gate');
+  button.disabled = true;
+  button.textContent = 'Running…';
+  out.textContent = '';
+  try {
+    const res = await fetch('/api/gate');
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'gate failed');
+    out.append(el('pre', 'term', data.stdout));
+    out.append(el('h2', null, 'Release record'));
+    out.append(el('pre', 'term', JSON.stringify(data.record, null, 2)));
+  } catch (err) {
+    out.append(el('div', 'err', err.message));
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Run the demo gate';
+  }
+});
+</script>
+</body>
+</html>

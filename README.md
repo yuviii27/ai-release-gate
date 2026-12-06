@@ -97,6 +97,16 @@ Service support-copilot · Model gpt-5 · Score 100.0% (baseline 100.0%, Δ +0.0
 | `ai-release-report.md` | The human-readable gate result. Also written to the workflow summary. |
 | `ai-assurance-answer-pack.md` | A draft of the AI section of your security questionnaire, generated from your inventory. Includes a "Known gaps" section listing what you have not documented yet. |
 
+## Run it as a web app
+
+```bash
+npm run ui        # http://localhost:3000
+```
+
+Paste a public GitHub repository URL and get the audit rendered as a page: exposure table, evidence with file and line, readiness checklist, and a markdown download. The second tab runs the real gate against the blocked demo inventory.
+
+It is a local tool: no accounts, no database, nothing stored. The clone is deleted after the scan, and only `https://github.com/owner/repo` URLs are accepted.
+
 ## Run an audit on any repository
 
 ```bash

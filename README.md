@@ -97,6 +97,14 @@ Service support-copilot · Model gpt-5 · Score 100.0% (baseline 100.0%, Δ +0.0
 | `ai-release-report.md` | The human-readable gate result. Also written to the workflow summary. |
 | `ai-assurance-answer-pack.md` | A draft of the AI section of your security questionnaire, generated from your inventory. Includes a "Known gaps" section listing what you have not documented yet. |
 
+## Use it as an agent skill
+
+`skill/ai-model-audit/` packages the scanner as an agent skill: a `SKILL.md` and one zero-dependency script. Drop the folder into your agent's skills directory, or upload `dist/ai-model-audit.zip` to a skill marketplace.
+
+```bash
+node skill/ai-model-audit/scripts/audit.mjs --dir . --window 90
+```
+
 ## Run it as a web app
 
 ```bash
